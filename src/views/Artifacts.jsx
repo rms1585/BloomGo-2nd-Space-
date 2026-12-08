@@ -68,7 +68,7 @@ function Viewer({ a, onBack }) {
   return (
     <div className="viewer on">
       <div className="top" style={{ borderBottomColor: 'var(--line)' }}>
-        <button className="ghost" onClick={onBack}>← Artifacts</button>
+        <button className="backbtn" onClick={onBack} aria-label="Back to Artifacts" title="Back to Artifacts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
         <h2 style={{ flex: 1 }}>{a.title}</h2>
         <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {a.kind === 'doc' && <>

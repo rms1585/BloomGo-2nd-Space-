@@ -379,3 +379,5 @@ h1{text-shadow:0 0 40px #FF772940}
 .grid.list .card b{font-size:15px}.grid.list .card .tag{font-size:13px}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.backbtn{display:grid;place-items:center;width:36px;height:36px;margin-left:-8px;border-radius:8px;color:var(--ink);flex:none}
+.backbtn:hover{background:var(--hover);color:var(--title)}
