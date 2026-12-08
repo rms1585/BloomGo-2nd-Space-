@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Filter, KindIcon, List, Plus, Search } from '../components/Icons.jsx'
+import { Dots, Filter, KindIcon, List, Plus, Search } from '../components/Icons.jsx'
 import { MenuButton } from '../components/Sidebar.jsx'
 import { askJSON, isOff } from '../lib/ai.js'
 import { fallbackArt, KINDS, PLACEHOLDER, SCHEMA, SHARED, uid, when } from '../lib/artifacts.js'
@@ -8,45 +8,23 @@ import { useStore } from '../lib/store.jsx'
 import Thumb from './artifacts/Thumb.jsx'
 import { DataView, DocView, SheetView, SlidesView } from './artifacts/Viewers.jsx'
 
-function Maker({ kind, setKind, onClose, onCreated }) {
+const BackArrow = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+const one = (k) => KINDS[k].replace(/s$/, '')
+const NAME = { doc: 'doc', slides: 'slide deck', sheet: 'sheet', data: 'data view' }
+
+// Two-panel studio: instructions on the left, the generated Doc / Slides / Sheet / Data on the right.
+// Used both for new artifacts (a = null, start with a kind) and for existing ones.
+function Studio({ a, startKind, onBack, onCreated }) {
   const { mutate, toast } = useStore()
+  const [kind, setKind] = useState(a?.kind || startKind || 'doc')
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
-  const ta = useRef(null)
-  useEffect(() => { ta.current?.focus() }, [])
-
-  async function submit(e) {
-    e.preventDefault(); const t = q.trim(); if (!t) { ta.current?.focus(); return }
-    setBusy(true)
-    let data
-    try { data = await askJSON(`Create a ${KINDS[kind].replace(/s$/, '')} artifact for this request: "${t}". JSON shape: ${SCHEMA[kind]}`) }
-    catch (err) { data = fallbackArt(kind, t); toast(isOff(err) ? 'Demo mode: made a starter template' : 'AI error, made a starter template') }
-    const a = { id: uid(), kind, title: data.title || t.slice(0, 50), updated: Date.now(), data }
-    mutate((d) => { d.arts.push(a) })
-    setBusy(false); onCreated(a.id)
-  }
-
-  return (
-    <div className="dlg on" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
-      <form onSubmit={submit}>
-        <h3>New artifact</h3>
-        <div className="kpick">
-          {Object.entries(KINDS).map(([k, v]) => (
-            <button type="button" key={k} className={`t-${k}` + (k === kind ? ' on' : '')} onClick={() => setKind(k)}><KindIcon kind={k} />{v.replace(/s$/, '')}</button>
-          ))}
-        </div>
-        <textarea ref={ta} value={q} onChange={(e) => setQ(e.target.value)} placeholder={'Describe it. ' + PLACEHOLDER[kind]} />
-        <div className="drow"><button type="button" className="ghost" onClick={onClose}>Cancel</button><button className="btn" disabled={busy}>{busy ? 'Creating…' : 'Create'}</button></div>
-      </form>
-    </div>
-  )
-}
-
-function Viewer({ a, onBack }) {
-  const { mutate, toast } = useStore()
   const [editing, setEditing] = useState(false)
-  const [rev, setRev] = useState('')
-  const [busy, setBusy] = useState(false)
+  const ta = useRef(null)
+  const logRef = useRef(null)
+  useEffect(() => { ta.current?.focus() }, [])
+  const log = a?.log || []
+  useEffect(() => { logRef.current?.scrollTo(0, 1e6) }, [log.length, busy])
 
   const update = (fn) => mutate((d) => { const x = d.arts.find((y) => y.id === a.id); fn(x.data, x); x.updated = Date.now() })
   const copy = () => {
@@ -54,44 +32,83 @@ function Viewer({ a, onBack }) {
     navigator.clipboard.writeText(t).then(() => toast('Copied'), () => toast('Copy blocked by the browser'))
   }
 
-  async function revise(e) {
-    e.preventDefault(); const q = rev.trim(); if (!q) return
+  async function submit(e) {
+    e?.preventDefault(); const t = q.trim(); if (!t) { ta.current?.focus(); return }
     setBusy(true)
+    if (!a) {
+      let data, note
+      try { data = await askJSON(`Create a ${one(kind)} artifact for this request: "${t}". JSON shape: ${SCHEMA[kind]}`); note = `Created this ${NAME[kind]}.` }
+      catch (err) { data = fallbackArt(kind, t); note = isOff(err) ? 'Demo mode: made a starter template.' : 'AI error, made a starter template.' }
+      const id = uid()
+      mutate((d) => { d.arts.push({ id, kind, title: data.title || t.slice(0, 50), updated: Date.now(), data, log: [{ role: 'user', text: t }, { role: 'ai', text: note }] }) })
+      setQ(''); setBusy(false); onCreated(id); return
+    }
+    let note
     try {
-      const nd = await askJSON(`Here is a ${a.kind} artifact as JSON: ${JSON.stringify({ title: a.title, ...a.data })}\n\nApply this change: "${q}". Return the full updated artifact in the same JSON shape: ${SCHEMA[a.kind]}`)
-      update((data, x) => { x.data = nd; if (nd.title) x.title = nd.title })
-      setRev(''); toast('Updated')
-    } catch (err) { toast(isOff(err) ? 'AI is off in this view, so edits need to be made by hand' : 'Update failed, try again') }
-    setBusy(false)
+      const nd = await askJSON(`Here is a ${a.kind} artifact as JSON: ${JSON.stringify({ title: a.title, ...a.data })}\n\nApply this change: "${t}". Return the full updated artifact in the same JSON shape: ${SCHEMA[a.kind]}`)
+      update((data, x) => { x.data = nd; if (nd.title) x.title = nd.title }); note = 'Updated.'
+    } catch (err) { note = isOff(err) ? 'AI is off in this view, so changes need to be made by hand.' : 'Update failed, try again.' }
+    mutate((d) => { const x = d.arts.find((y) => y.id === a.id); x.log = [...(x.log || []), { role: 'user', text: t }, { role: 'ai', text: note }] })
+    setQ(''); setBusy(false)
   }
 
   return (
-    <div className="viewer on">
-      <div className="top" style={{ borderBottomColor: 'var(--line)' }}>
-        <button className="backbtn" onClick={onBack} aria-label="Back to Artifacts" title="Back to Artifacts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
-        <h2 style={{ flex: 1 }}>{a.title}</h2>
-        <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          {a.kind === 'doc' && <>
-            <button className="pill" onClick={() => setEditing((v) => !v)}>{editing ? 'Done' : 'Edit'}</button>
-            <button className="pill" onClick={copy}>Copy</button>
-          </>}
-          {a.kind === 'sheet' && <>
-            <button className="pill" onClick={() => update((d) => { d.rows.push(d.columns.map(() => '')) })}>+ Row</button>
-            <button className="pill" onClick={() => update((d) => { d.columns.push('New'); d.rows.forEach((r) => r.push('')) })}>+ Column</button>
-            <button className="pill" onClick={copy}>Copy as CSV</button>
-          </>}
-        </span>
+    <div className="studio">
+      <div className="vleft">
+        <div className="shead">
+          <button className="backbtn" onClick={onBack} aria-label="Back to Artifacts" title="Back to Artifacts"><BackArrow /></button>
+          <h2>{a ? a.title : 'New ' + NAME[kind]}</h2>
+        </div>
+        <div className="tag" style={{ fontSize: 14 }}>{a ? `Tell BloomGo AI what to change in this ${NAME[a.kind]}.` : 'Pick a type and describe what you need. BloomGo AI builds it on the right.'}</div>
+        {!a && (
+          <div className="kpick">
+            {Object.keys(KINDS).map((k) => (
+              <button type="button" key={k} className={`t-${k}` + (k === kind ? ' on' : '')} onClick={() => setKind(k)}><KindIcon kind={k} />{one(k)}</button>
+            ))}
+          </div>
+        )}
+        <div className="vmid" ref={logRef}>
+          {log.length > 0 && <ol className="slog">{log.map((m, i) => <li key={i} className={m.role}>{m.text}</li>)}</ol>}
+          {busy && <div className="slog-busy"><Dots /> {a ? 'Updating…' : 'Building…'}</div>}
+        </div>
+        <form className="vbottom" onSubmit={submit}>
+          <textarea ref={ta} value={q} onChange={(e) => setQ(e.target.value)} aria-label="Instructions"
+            placeholder={a ? 'e.g. Add a section on charging safety' : 'Describe it. ' + PLACEHOLDER[kind]}
+            onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit() }} />
+          <button className="btn" disabled={busy}>{busy ? (a ? 'Updating…' : 'Creating…') : a ? 'Update' : 'Create ' + NAME[kind]}</button>
+        </form>
       </div>
-      <div className="vbody">
-        {a.kind === 'doc' && <DocView a={a} editing={editing} onSave={(m) => { update((d) => { d.markdown = m }); toast('Saved') }} />}
-        {a.kind === 'slides' && <SlidesView a={a} />}
-        {a.kind === 'sheet' && <SheetView a={a} update={update} />}
-        {a.kind === 'data' && <DataView a={a} />}
+      <div className={`spanel t-${a?.kind || kind}`}>
+        {a ? <>
+          <div className="stools">
+            <span className="st-kind"><KindIcon kind={a.kind} />{one(a.kind)} · {when(a.updated)}</span>
+            <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {a.kind === 'doc' && <>
+                <button className="pill" onClick={() => setEditing((v) => !v)}>{editing ? 'Done' : 'Edit'}</button>
+                <button className="pill" onClick={copy}>Copy</button>
+              </>}
+              {a.kind === 'sheet' && <>
+                <button className="pill" onClick={() => update((d) => { d.rows.push(d.columns.map(() => '')) })}>+ Row</button>
+                <button className="pill" onClick={() => update((d) => { d.columns.push('New'); d.rows.forEach((r) => r.push('')) })}>+ Column</button>
+                <button className="pill" onClick={copy}>Copy as CSV</button>
+              </>}
+            </span>
+          </div>
+          <div className="vbody">
+            {a.kind === 'doc' && <DocView a={a} editing={editing} onSave={(m) => { update((d) => { d.markdown = m }); toast('Saved') }} />}
+            {a.kind === 'slides' && <SlidesView a={a} />}
+            {a.kind === 'sheet' && <SheetView a={a} update={update} />}
+            {a.kind === 'data' && <DataView a={a} />}
+          </div>
+        </> : (
+          <div className="sempty">
+            <div className="tb"><KindIcon kind={kind} className="ic" /></div>
+            <b>Your {NAME[kind]} will appear here</b>
+            <span className="tag">Describe it on the left and press Create.</span>
+          </div>
+        )}
+        {busy && <div className="sbusy"><Dots /> {a ? 'Updating…' : 'Building your ' + NAME[kind] + '…'}</div>}
       </div>
-      <form className="revise" onSubmit={revise}>
-        <input value={rev} onChange={(e) => setRev(e.target.value)} placeholder="Ask BloomGo AI to change this…" />
-        <button className="btn" disabled={busy}>{busy ? 'Updating…' : 'Update'}</button>
-      </form>
     </div>
   )
 }
@@ -104,12 +121,12 @@ export default function Artifacts({ active, onMenu, openId, setOpenId }) {
   const [searchOn, setSearchOn] = useState(false)
   const [q, setQ] = useState('')
   const [menuOn, setMenuOn] = useState(false)
-  const [maker, setMaker] = useState(null) // kind or null
+  const [maker, setMaker] = useState(null) // kind being created in the studio, or null
   const qRef = useRef(null)
 
   useEffect(() => {
     const close = (e) => { if (!e.target.closest('.fmenu') && !e.target.closest('[data-filter]')) setMenuOn(false) }
-    const esc = (e) => { if (e.key === 'Escape') { setMenuOn(false); setMaker(null) } }
+    const esc = (e) => { if (e.key === 'Escape') setMenuOn(false) }
     document.addEventListener('click', close); addEventListener('keydown', esc)
     return () => { document.removeEventListener('click', close); removeEventListener('keydown', esc) }
   }, [])
@@ -125,7 +142,9 @@ export default function Artifacts({ active, onMenu, openId, setOpenId }) {
 
   return (
     <section className={'view view-arts' + (active ? ' on' : '')}>
-      {open ? <Viewer key={open.id} a={open} onBack={() => setOpenId(null)} /> : (
+      {open ? <Studio key={open.id} a={open} onBack={() => setOpenId(null)} />
+        : maker ? <Studio key={'new-' + maker} startKind={maker} onBack={() => setMaker(null)} onCreated={(id) => { setMaker(null); setOpenId(id) }} />
+        : (
         <div className="viewer on">
           <div className="scrollv"><div className="wrap">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingTop: 18 }}><MenuButton onClick={onMenu} /><h1 style={{ fontSize: 'clamp(28px,4vw,38px)' }}>Artifacts</h1></div>
@@ -160,7 +179,6 @@ export default function Artifacts({ active, onMenu, openId, setOpenId }) {
           </div></div>
         </div>
       )}
-      {maker && <Maker kind={maker} setKind={setMaker} onClose={() => setMaker(null)} onCreated={(id) => { setMaker(null); setOpenId(id) }} />}
     </section>
   )
 }

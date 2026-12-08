@@ -408,3 +408,30 @@ h1{text-shadow:0 0 40px #FF772940}
 .racard .paper h4{font-size:7px}.racard .paper .ms{inset:6px;padding:6px;font-size:8px}.racard .paper .bars{height:28px}
 .rat{padding:8px 6px 4px}
 .rat b{font-size:12px;line-height:16px}.rat span{font-size:11px}
+
+/* ---------- two-panel artifact studio ---------- */
+.studio{display:grid;grid-template-columns:380px minmax(0,1fr);height:100%;min-height:0}
+.shead{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.shead h2{font-size:20px;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio .kpick{margin-top:14px;gap:6px}
+.studio .kpick button{min-height:36px;font-size:14px;padding:0 10px;background:#0D1430b3}
+.studio .kpick svg{width:16px;height:16px;stroke-width:1.4}
+.slog{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.slog li{font-size:14px;line-height:20px;padding:8px 12px;border-radius:12px;max-width:92%}
+.slog li.user{align-self:flex-end;background:var(--primary-soft);color:var(--ink);border:1px solid #FF772933}
+.slog li.ai{align-self:flex-start;color:var(--mute);background:#ffffff08;border:1px solid var(--line)}
+.slog-busy{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin-top:10px}
+.spanel{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0}
+.stools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px;min-height:56px;border-bottom:1px solid var(--line)}
+.st-kind{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}.st-kind svg{width:16px;height:16px;color:var(--ti);stroke-width:1.4}
+.sempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+.sempty .tb{width:120px;height:96px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--ti) 22%,transparent),color-mix(in srgb,var(--ti) 4%,transparent) 60%),#ffffff06;border:1px solid #ffffff1f;color:var(--ti);box-shadow:inset 0 1px 0 #ffffff26}
+.sempty .tb svg{width:44px;height:44px;stroke-width:1.1}
+.sempty b{font-size:16px;color:var(--title);font-weight:600;margin-top:6px}
+.sbusy{position:absolute;inset:0;display:grid;place-items:center;background:#070B18b3;backdrop-filter:blur(4px);color:var(--title);font-size:15px;z-index:3}
+@media(max-width:860px){
+ .studio{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(420px,62vh) auto;overflow-y:auto}
+ .studio .spanel{order:-1;border-bottom:1px solid var(--line)}
+ .studio .vleft{border-right:0;overflow:visible}
+ .stools{padding:8px 12px}
+}
