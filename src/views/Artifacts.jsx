@@ -165,7 +165,7 @@ export default function Artifacts({ active, onMenu, openId, setOpenId }) {
             <div className={'lsearch' + (searchOn ? ' on' : '')}><input ref={qRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search artifacts" /></div>
             <div className="newh">Make something new</div>
             <div className="tiles">
-              {Object.entries(KINDS).map(([k, v]) => <button key={k} className={`tile t-${k}`} onClick={() => setMaker(k)}><div className="tb"><KindIcon kind={k} className="ic" /></div>{v}</button>)}
+              {Object.entries(KINDS).map(([k, v]) => <button key={k} className={`tile t-${k}`} onClick={() => setMaker(k)}><div className="tb"><KindIcon kind={k} className="ic" /><span className="tl">{v}</span></div></button>)}
             </div>
             <div className={'grid' + (view === 'list' ? ' list' : '')}>
               {list.length ? list.map((a) => (
