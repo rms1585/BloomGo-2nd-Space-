@@ -362,3 +362,20 @@ h1{text-shadow:0 0 40px #FF772940}
 .tile:hover .tb::before{opacity:1}
 .tile .tb svg.ic{stroke-width:1.1;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ti) 60%,transparent))}
 .nav svg,.ghost svg,.icons svg{stroke-width:1.4}
+
+/* ---------- compact artifact cards (4 per row) ---------- */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border-radius:12px}
+.thumb{height:128px}
+.paper{left:10%;right:10%;top:14px;padding:10px 12px;font-size:7px;line-height:1.35;border-radius:7px 7px 0 0}
+.paper h4{font-size:10px;margin-bottom:4px}
+.paper .ln{height:4px;margin:5px 0}
+.paper td{padding:1px 3px;max-width:44px}
+.paper .ms{inset:9px;padding:9px;font-size:11px;border-radius:5px}
+.paper .bars{height:50px;gap:4px;margin-top:6px}
+.card .ct{padding:10px 12px 12px}
+.card b{font-size:14px;line-height:20px}
+.card .tag{font-size:12px;line-height:16px}
+.grid.list .card b{font-size:15px}.grid.list .card .tag{font-size:13px}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
