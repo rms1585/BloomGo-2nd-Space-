@@ -8,6 +8,8 @@ import { MapEngine } from '../viz/engine.js'
 import { demoHubSpec, HUB_PRESETS, HUB_SCHEMA, wantsMap } from '../viz/hub/data.js'
 import { HubEngine } from '../viz/hub/scene.js'
 import { HubBays, HubKpis, HubPanel, HubTracking } from './HubOverlay.jsx'
+import IotView from './iot/Views.jsx'
+import { matchQuestion, QUESTIONS } from '../viz/iot/questions.js'
 
 const mmss = (t) => { const s = Math.floor(t); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }
 
@@ -48,6 +50,7 @@ export default function Visualization({ active, onMenu }) {
   const [panelOpen, setPanelOpen] = useState(false)
   const [wide, setWide] = useState(false)
   const [feedOpen, setFeedOpen] = useState(false)
+  const [iotId, setIotId] = useState(1)
   const [note, setNote] = useState('Figures are sample data until the BloomGo app is connected.')
 
   // map engine
@@ -86,6 +89,8 @@ export default function Visualization({ active, onMenu }) {
 
   async function visualize(q = prompt) {
     q = q.trim(); if (!q) return
+    const iq = matchQuestion(q)
+    if (iq) { setIotId(iq); setMode('iot'); setNote('Fleet figures are sample data until live telemetry is connected.'); return }
     const map = wantsMap(q)
     setBusy(true)
     try {
@@ -169,15 +174,24 @@ export default function Visualization({ active, onMenu }) {
             </ol>
           </aside>
         </div>
+        {mode === 'iot' && <IotView key={iotId} id={iotId} />}
         <div className={'busy' + (busy ? ' on' : '')}><div><Dots /> Building your scene…</div></div>
         <div className="ctrl">
           <div className="seg">
             <button className={mode === 'hub' ? 'on' : ''} onClick={() => setMode('hub')}>3D hub</button>
             <button className={mode === 'map' ? 'on' : ''} onClick={() => setMode('map')}>Map</button>
+            <button className={mode === 'iot' ? 'on' : ''} onClick={() => setMode('iot')}>Fleet</button>
           </div>
+          {mode === 'iot' ? <>
+            <select className="qpick" value={iotId} onChange={(e) => setIotId(+e.target.value)} aria-label="Fleet question">
+              {QUESTIONS.map((x) => <option key={x.id} value={x.id}>{x.id}. {x.q}</option>)}
+            </select>
+            <span style={{ flex: 1 }} />
+          </> : <>
           <button aria-label="Play or pause" onClick={togglePlay}>{playing ? '❚❚' : '▶'}</button>
           <button aria-label="Restart" onClick={restart}>↺</button>
-          {mode === 'map' ? <>
+          </>}
+          {mode === 'iot' ? null : mode === 'map' ? <>
             <input ref={scrubRef} type="range" min="0" max="1000" defaultValue="0" aria-label="Timeline" onInput={(e) => { const g = mapRef.current; g.seek((e.target.value / 1000) * g.DUR) }} />
             <span className="t" ref={clockRef}>0:00</span>
           </> : <>
@@ -187,7 +201,7 @@ export default function Visualization({ active, onMenu }) {
             <span style={{ flex: 1 }} />
           </>}
           <button className="hide-narrow" onClick={() => setWide((w) => !w)}>{wide ? 'Show prompt' : 'Full width'}</button>
-          <button onClick={record}>{recording ? 'Recording…' : 'Save video'}</button>
+          {mode !== 'iot' && <button onClick={record}>{recording ? 'Recording…' : 'Save video'}</button>}
         </div>
       </div>
     </section>
