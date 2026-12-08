@@ -4,7 +4,7 @@ import * as THREE from 'three'
 export const C = {
   primary: 0xff7729, primaryDark: 0xc15c23, primaryLight: 0xffc49f, primaryLighter: 0xfff0e7,
   slate900: 0x0f172a, slate800: 0x212b36, slate700: 0x334155, slate600: 0x475569, slate400: 0x8897a7, slate300: 0xcbd5e1, slate200: 0xe2e8f0, slate100: 0xf1f5f9,
-  white: 0xffffff, success: 0x00ca5a, alert: 0xffab00, info: 0x4c66f0, ground: 0xe9eef5, grass: 0xd8f0dc, road: 0xcfd8e3,
+  white: 0xffffff, success: 0x00ca5a, alert: 0xffab00, info: 0x4c66f0, ground: 0x0e1631, grass: 0x10283a, road: 0x1b2447,
 }
 
 const matCache = new Map()

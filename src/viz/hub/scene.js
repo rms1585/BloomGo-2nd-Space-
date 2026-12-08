@@ -58,7 +58,7 @@ export class HubEngine {
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
     this.canvas = this.renderer.domElement; container.appendChild(this.canvas)
-    this.scene = new THREE.Scene(); this.scene.background = new THREE.Color(0xeef2f8)
+    this.scene = new THREE.Scene(); this.scene.background = new THREE.Color(0x070b18)
     this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 300)
     this.home = { pos: new THREE.Vector3(32, 30, 34), target: new THREE.Vector3(-1, 0, -3), zoom: 1 }
     this.camera.position.copy(this.home.pos)
@@ -94,13 +94,13 @@ export class HubEngine {
   build() {
     if (this.built) return; this.built = true
     const s = this.scene
-    s.add(new THREE.HemisphereLight(0xffffff, 0xc7d2e0, 1.6))
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(18, 30, 12); sun.castShadow = true
+    s.add(new THREE.HemisphereLight(0xc9d6ff, 0x0a1022, 1.25))
+    const sun = new THREE.DirectionalLight(0xfff1e6, 2.0); sun.position.set(18, 30, 12); sun.castShadow = true
     sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40 }); sun.shadow.bias = -0.0005
     s.add(sun)
     // ground, grass, roads
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshStandardMaterial({ color: C.ground, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground)
-    const lot = box(34, 0.04, 22, 0xf6f8fb); lot.position.set(-1, 0.02, -5); s.add(lot)
+    const lot = box(34, 0.04, 22, 0x2a3458); lot.position.set(-1, 0.02, -5); s.add(lot)
     for (const [x, z, w, d] of [[-30, -10, 18, 26], [26, -14, 16, 18], [-30, 20, 30, 12], [28, 20, 26, 12]]) { const gr = box(w, 0.05, d, C.grass); gr.position.set(x, 0.025, z); s.add(gr) }
     const road = box(140, 0.05, 5.2, C.road); road.position.set(0, 0.03, 8.3); s.add(road)
     for (let x = -66; x < 70; x += 4) { const m = box(2, 0.06, 0.18, 0xffffff); m.position.set(x, 0.05, 8.3); s.add(m) }
@@ -115,7 +115,7 @@ export class HubEngine {
     for (const [x, z] of [[-15, -6], [-15, -2.5], [-12, -6]]) { const p = batteryPallet(2, 3, 2); p.position.set(x, 0, z); s.add(p); this.pallets.push(p) }
     this.racks = [[11.5, -4], [11.5, -0.5]].map(([x, z]) => { const r = chargingRack(); r.position.set(x, 0, z); r.rotation.y = -Math.PI / 2; s.add(r); return r })
     // dock for trucks on the right
-    const dock = box(4, 0.06, 9, 0xfff6e0); dock.position.set(8.5, 0.04, -4.5); s.add(dock)
+    const dock = box(4, 0.06, 9, 0x4a3a2a); dock.position.set(8.5, 0.04, -4.5); s.add(dock)
     // trees
     for (const [x, z, k] of [[-24, -14, 1.2], [-27, -8, 1], [-22, -4, 0.9], [-26, 0, 1.1], [18, -16, 1.2], [22, -10, 1], [20, -4, 0.9], [-20, 16, 1], [-12, 15, 0.9], [14, 16, 1.1], [24, 14, 1], [4, -20, 1.2], [-8, -21, 1]]) { const t = tree(k); t.position.set(x, 0, z); s.add(t) }
     // street lamps along the road
