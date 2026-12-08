@@ -96,9 +96,8 @@ function Viewer({ a, onBack }) {
   )
 }
 
-export default function Artifacts({ active, onMenu }) {
+export default function Artifacts({ active, onMenu, openId, setOpenId }) {
   const { db } = useStore()
-  const [openId, setOpenId] = useState(null)
   const [owner, setOwner] = useState('all')
   const [ftype, setFtype] = useState('')
   const [view, setView] = useState(() => { try { return localStorage.getItem('bloomgo.view') || 'grid' } catch { return 'grid' } })
