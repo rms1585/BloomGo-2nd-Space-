@@ -605,3 +605,9 @@ h1{text-shadow:0 0 40px #FF772940}
  .stage.iot>.ctrl{flex:none}
  .stage.iot .qpick{max-width:none;flex:1 1 100%;order:9}
 }
+/* tile titles inside the block, under the icon */
+.tile .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tile .tb .tl{position:relative;font-size:14px;line-height:20px;color:#E2E8F0;font-weight:300;letter-spacing:.01em}
+@media(max-width:860px){.tile .tb{gap:4px}.tile .tb .tl{font-size:12px;line-height:16px}}
+.tiles{margin-bottom:72px}
+@media(max-width:860px){.tiles{margin-bottom:48px}}
