@@ -59,7 +59,7 @@ function Studio({ a, startKind, onBack, onCreated }) {
           <button className="backbtn" onClick={onBack} aria-label="Back to Artifacts" title="Back to Artifacts"><BackArrow /></button>
           <h2>{a ? a.title : 'New ' + NAME[kind]}</h2>
         </div>
-        <div className="tag" style={{ fontSize: 14 }}>{a ? `Tell BloomGo AI what to change in this ${NAME[a.kind]}.` : 'Pick a type and describe what you need. BloomGo AI builds it on the right.'}</div>
+        <div className="tag" style={{ fontSize: 14 }}>{a ? `Tell Selise AI what to change in this ${NAME[a.kind]}.` : 'Pick a type and describe what you need. Selise AI builds it on the right.'}</div>
         {!a && (
           <div className="kpick">
             {Object.keys(KINDS).map((k) => (

@@ -9,7 +9,7 @@ import { useStore } from '../lib/store.jsx'
 
 
 function demoReply(q) {
-  return `**Demo mode:** the AI isn't connected in this view, so here is a sample answer.\n\nFor *"${q.slice(-120)}"*, BloomGo AI would answer using battery, garage and driver context. For example:\n\n| Plan | Upfront | Monthly | Best for |\n|---|---|---|---|\n| Buy | ৳95,000 | none | Garage owners with capital |\n| Lease | ৳15,000 | ৳4,500 | Individual drivers |\n\n- Lithium packs last about 3 to 4 times as many cycles as lead-acid.\n- The BloomGo app shows each battery's health and location.\n\n*Figures are illustrative.*`
+  return `**Demo mode:** the AI isn't connected in this view, so here is a sample answer.\n\nFor *"${q.slice(-120)}"*, Selise AI would answer using battery, garage and driver context. For example:\n\n| Plan | Upfront | Monthly | Best for |\n|---|---|---|---|\n| Buy | ৳95,000 | none | Garage owners with capital |\n| Lease | ৳15,000 | ৳4,500 | Individual drivers |\n\n- Lithium packs last about 3 to 4 times as many cycles as lead-acid.\n- The BloomGo app shows each battery's health and location.\n\n*Figures are illustrative.*`
 }
 
 const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening' }
@@ -110,12 +110,12 @@ export default function Chat({ active, chatId, setChatId, onMenu, onOpenArt, onV
       <div className="composer">
         <div className="box">
           <textarea
-            ref={taRef} rows={1} value={input} placeholder="How can BloomGo AI help today?"
+            ref={taRef} rows={1} value={input} placeholder="How can I help you today?"
             onChange={(e) => { setInput(e.target.value); e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px' }}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
           />
           <div className="boxrow">
-            <span className="tag">BloomGo AI</span>
+            <span className="tag">Selise AI</span>
             <button className="send" aria-label="Send" disabled={!input.trim() || busy} onClick={() => send()}><ArrowUp /></button>
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function Chat({ active, chatId, setChatId, onMenu, onOpenArt, onV
             </div>
           </div>
         )}
-        <div className="fine">BloomGo AI can make mistakes. Check figures against the BloomGo app.</div>
+        <div className="fine">Selise AI can make mistakes. Check figures against the BloomGo app.</div>
       </div>
     </section>
   )
