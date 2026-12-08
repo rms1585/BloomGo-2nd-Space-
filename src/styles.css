@@ -27,14 +27,14 @@ h1{font-size:32px;line-height:40px;font-weight:700}h2{font-size:20px;line-height
 .side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;gap:4px;overflow:hidden}
 .brand{display:flex;align-items:center;gap:10px;padding:10px 12px 18px;color:var(--ink)}
 .brand svg{flex:none}
-.nav{display:flex;align-items:center;gap:10px;padding:0 12px;min-height:44px;border-radius:10px;font-weight:600;font-size:14px;line-height:22px;text-align:left;width:100%}
-.nav:hover{background:var(--hover)}.nav.on{background:var(--primary-soft);color:var(--primary-ink)}
+.nav{display:flex;align-items:center;gap:10px;padding:0 12px;min-height:44px;border-radius:10px;font-weight:400;font-size:14px;line-height:22px;text-align:left;width:100%}
+.nav:hover{background:var(--hover)}.nav.on{background:var(--primary-soft);color:var(--primary-ink);font-weight:600}
 .nav svg{flex:none;width:20px;height:20px}
 .newbtn{color:var(--primary-ink)}
 .sub{font-size:13px;color:var(--mute);padding:16px 12px 4px}
 .recent{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1px}
 .recent button{text-align:left;padding:8px 12px;border-radius:8px;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.recent button:hover,.recent button.on{background:var(--hover)}
+.recent button:hover,.recent button.on{background:var(--hover)}.recent button.on{font-weight:600}
 .who{display:flex;gap:10px;align-items:center;padding:10px 8px 2px;border-top:1px solid var(--line);font-size:14px}
 .av{width:32px;height:32px;border-radius:50%;background:var(--primary-soft);color:var(--primary-ink);display:grid;place-items:center;font-weight:600}
 .menu{display:none}
