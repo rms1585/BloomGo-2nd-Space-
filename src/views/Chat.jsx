@@ -2,11 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUp, Dots, GoMark } from '../components/Icons.jsx'
 import { MenuButton } from '../components/Sidebar.jsx'
 import { chat, isOff } from '../lib/ai.js'
-import { uid } from '../lib/artifacts.js'
+import { uid, when } from '../lib/artifacts.js'
+import Thumb from './artifacts/Thumb.jsx'
 import { md } from '../lib/markdown.js'
 import { useStore } from '../lib/store.jsx'
 
-const CHIPS = ['Write a WhatsApp offer for garage owners in Bangla', 'How do I explain battery leasing vs buying to a driver?', 'Draft a battery warranty claim checklist', 'What signs show a lithium battery needs service?']
 
 function demoReply(q) {
   return `**Demo mode:** the AI isn't connected in this view, so here is a sample answer.\n\nFor *"${q.slice(-120)}"*, BloomGo AI would answer using battery, garage and driver context. For example:\n\n| Plan | Upfront | Monthly | Best for |\n|---|---|---|---|\n| Buy | ৳95,000 | none | Garage owners with capital |\n| Lease | ৳15,000 | ৳4,500 | Individual drivers |\n\n- Lithium packs last about 3 to 4 times as many cycles as lead-acid.\n- The BloomGo app shows each battery's health and location.\n\n*Figures are illustrative.*`
@@ -14,7 +14,7 @@ function demoReply(q) {
 
 const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening' }
 
-export default function Chat({ active, chatId, setChatId, onMenu }) {
+export default function Chat({ active, chatId, setChatId, onMenu, onOpenArt, onViewAll }) {
   const { db, mutate, toast } = useStore()
   const cur = db.chats.find((c) => c.id === chatId) || null
   const [input, setInput] = useState('')
@@ -119,7 +119,19 @@ export default function Chat({ active, chatId, setChatId, onMenu }) {
             <button className="send" aria-label="Send" disabled={!input.trim() || busy} onClick={() => send()}><ArrowUp /></button>
           </div>
         </div>
-        {!has && <div className="chips">{CHIPS.map((c) => <button key={c} className="chip" onClick={() => send(c)}>{c}</button>)}</div>}
+        {!has && db.arts.length > 0 && (
+          <div className="recentart">
+            <div className="rah"><span>Recent artifacts</span><button onClick={onViewAll}>View all</button></div>
+            <div className="ragrid">
+              {db.arts.slice().sort((x, y) => y.updated - x.updated).slice(0, 3).map((a) => (
+                <button key={a.id} className={`racard t-${a.kind}`} onClick={() => onOpenArt(a.id)}>
+                  <div className="thumb"><Thumb a={a} /></div>
+                  <div className="rat"><b>{a.title}</b><span>{when(a.updated)}</span></div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="fine">BloomGo AI can make mistakes. Check figures against the BloomGo app.</div>
       </div>
     </section>

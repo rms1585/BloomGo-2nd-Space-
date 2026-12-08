@@ -21,6 +21,7 @@ export default function App() {
   const [aiState, setAiState] = useState('Connecting AI…')
   const [chatId, setChatId] = useState(null)
   const [chatKey, setChatKey] = useState(0)
+  const [artId, setArtId] = useState(null)
 
   useEffect(() => { initAI().then((k) => setAiState(AI_LABEL[k])) }, [])
   useEffect(() => {
@@ -46,8 +47,9 @@ export default function App() {
         />
         <main>
           {/* Views stay mounted so state (open artifact, running animation) survives switching tabs. */}
-          <Chat key={chatKey} active={route === 'chat'} chatId={chatId} setChatId={setChatId} onMenu={menu} />
-          <Artifacts active={route === 'artifacts'} onMenu={menu} />
+          <Chat key={chatKey} active={route === 'chat'} chatId={chatId} setChatId={setChatId} onMenu={menu}
+            onOpenArt={(id) => { setArtId(id); go('artifacts') }} onViewAll={() => { setArtId(null); go('artifacts') }} />
+          <Artifacts active={route === 'artifacts'} onMenu={menu} openId={artId} setOpenId={setArtId} />
           <Visualization active={route === 'visualize'} onMenu={menu} />
         </main>
       </div>
