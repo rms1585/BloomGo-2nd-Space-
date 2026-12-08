@@ -3,7 +3,7 @@ import { Dots } from '../components/Icons.jsx'
 import { MenuButton } from '../components/Sidebar.jsx'
 import { askJSON, isOff } from '../lib/ai.js'
 import { useStore } from '../lib/store.jsx'
-import { demoSpec, PLACES, PRESETS } from '../viz/data.js'
+import { demoSpec, PLACES } from '../viz/data.js'
 import { MapEngine } from '../viz/engine.js'
 import { demoHubSpec, HUB_PRESETS, HUB_SCHEMA, wantsMap } from '../viz/hub/data.js'
 import { HubEngine } from '../viz/hub/scene.js'
@@ -121,29 +121,31 @@ export default function Visualization({ active, onMenu }) {
     setPlaying(true); r.start()
   }
 
-  const presets = [...HUB_PRESETS, PRESETS[0], PRESETS[3]]
 
   return (
     <section className={'view view-viz' + (active ? ' on' : '') + (wide ? ' wide' : '')}>
       <div className="vleft">
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}><MenuButton onClick={onMenu} /><h2>Visualization</h2></div>
         <div className="tag" style={{ fontSize: 14 }}>Describe what you want to see. BloomGo AI builds a live 3D hub scene, or an animated map when you ask about places.</div>
-        <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} />
-        <button className="btn" disabled={busy} onClick={() => visualize()}>Visualize</button>
-        <div className="sub" style={{ paddingLeft: 0 }}>Try</div>
-        <div className="pre">{presets.map((p) => <button key={p} onClick={() => { setPrompt(p); visualize(p) }}>{p}</button>)}</div>
-        {mode === 'map' ? <>
-          <div className="sub" style={{ paddingLeft: 0 }}>Scenes</div>
-          <ol className="steps">
-            {(spec?.scenes || []).map((sc, i) => <li key={i} className={i === scene ? 'on' : ''} onClick={() => mapRef.current.seek(mapRef.current.SPEC.scenes[i].start + 0.01)}>{sc.caption}</li>)}
-          </ol>
-        </> : <>
-          <div className="sub" style={{ paddingLeft: 0 }}>Live activity</div>
-          <ol className="feed">
-            {feed.map((e) => <li key={e.id} className={'k-' + e.kind}><span className="ft">{e.t}</span>{e.text}</li>)}
-          </ol>
-        </>}
-        <p className="tag" style={{ marginTop: 14 }}>{note}</p>
+        <div className="vmid">
+          {mode === 'map' ? <>
+            <div className="sub" style={{ paddingLeft: 0 }}>Scenes</div>
+            <ol className="steps">
+              {(spec?.scenes || []).map((sc, i) => <li key={i} className={i === scene ? 'on' : ''} onClick={() => mapRef.current.seek(mapRef.current.SPEC.scenes[i].start + 0.01)}>{sc.caption}</li>)}
+            </ol>
+          </> : <>
+            <div className="sub" style={{ paddingLeft: 0 }}>Live activity</div>
+            <ol className="feed">
+              {feed.map((e) => <li key={e.id} className={'k-' + e.kind}><span className="ft">{e.t}</span>{e.text}</li>)}
+            </ol>
+          </>}
+          <p className="tag" style={{ marginTop: 14 }}>{note}</p>
+        </div>
+        <div className="vbottom">
+          <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Describe a scene, e.g. the evening swap rush at Mirpur" aria-label="Visualization prompt"
+            onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) visualize() }} />
+          <button className="btn" disabled={busy} onClick={() => visualize()}>Visualize</button>
+        </div>
       </div>
       <div className={'stage ' + mode}>
         <canvas ref={cvRef} style={{ display: mode === 'map' ? 'block' : 'none' }} />
