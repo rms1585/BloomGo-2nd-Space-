@@ -76,18 +76,18 @@ export class MapEngine {
     const { SPEC, CW, CH, T } = this
     if (!SPEC || !CW) return
     const c = this.cx; c.setTransform(this.DPR, 0, 0, this.DPR, 0, 0)
-    c.fillStyle = '#0f2a2e'; c.fillRect(0, 0, CW, CH)
+    c.fillStyle = '#0F172A'; c.fillRect(0, 0, CW, CH)
     c.fillStyle = '#ffffff08'; for (let x = 10; x < CW; x += 22) for (let y = 10; y < CH; y += 22) c.fillRect(x, y, 1.5, 1.5)
     c.beginPath(); OUT.forEach(([lo, la], i) => { const [x, y] = this.proj(lo, la); i ? c.lineTo(x, y) : c.moveTo(x, y) }); c.closePath()
-    c.fillStyle = '#174247'; c.fill(); c.strokeStyle = '#2f6c70'; c.lineWidth = 1.5; c.stroke()
+    c.fillStyle = '#212B36'; c.fill(); c.strokeStyle = '#475569'; c.lineWidth = 1.5; c.stroke()
     const st = this.state(T), hubs = new Set(SPEC.hubs || [])
     const sc = this.scene(); const hl = new Set(sc.highlight || [])
     // places
     for (const [n, [lo, la]] of Object.entries(P)) {
       const [x, y] = this.proj(lo, la), v = st.tot[n] || 0, hub = hubs.has(n)
-      if (hub) { c.fillStyle = '#f5b82e'; c.fillRect(x - 6, y - 6, 12, 12); c.strokeStyle = '#f5b82e66'; c.lineWidth = 2; const pr = 8 + ((T * 14) % 14); c.strokeRect(x - pr, y - pr, pr * 2, pr * 2) }
-      else { const r = 2.5 + Math.sqrt(v) * 0.55; c.beginPath(); c.arc(x, y, Math.min(r, 22), 0, 7); c.fillStyle = v ? '#ff6a55cc' : '#ffffff55'; c.fill() }
-      if (hub || v > 0 || hl.has(n)) { c.fillStyle = hl.has(n) ? '#fff' : '#ffffffaa'; c.font = (hl.has(n) ? '600 13px' : '12px') + ' "Hind Siliguri",sans-serif'; c.fillText(n, x + 9, y - 6) }
+      if (hub) { c.fillStyle = '#FFAB00'; c.fillRect(x - 6, y - 6, 12, 12); c.strokeStyle = '#FFAB0066'; c.lineWidth = 2; const pr = 8 + ((T * 14) % 14); c.strokeRect(x - pr, y - pr, pr * 2, pr * 2) }
+      else { const r = 2.5 + Math.sqrt(v) * 0.55; c.beginPath(); c.arc(x, y, Math.min(r, 22), 0, 7); c.fillStyle = v ? '#FF7729cc' : '#ffffff55'; c.fill() }
+      if (hub || v > 0 || hl.has(n)) { c.fillStyle = hl.has(n) ? '#fff' : '#ffffffaa'; c.font = (hl.has(n) ? '600 13px' : '12px') + ' "Public Sans","Hind Siliguri",sans-serif'; c.fillText(n, x + 9, y - 6) }
     }
     // particles (tiny battery shapes travelling along arcs)
     for (const p of this.PARTS) {
@@ -102,23 +102,23 @@ export class MapEngine {
       } else { const g = (T - p.arr) / 0.6; c.strokeStyle = KC[p.kind]; c.globalAlpha = 1 - g; c.beginPath(); c.arc(b[0], b[1], 4 + g * 16, 0, 7); c.stroke(); c.globalAlpha = 1 }
     }
     // title and caption
-    const wide = CW > 700; c.fillStyle = '#fff'; c.font = `700 ${wide ? 20 : 16}px Sora,sans-serif`; c.fillText(SPEC.title || '', 18, 30)
-    c.font = `${wide ? 16 : 14}px "Hind Siliguri",sans-serif`; c.fillStyle = '#dfe9e8'; wrap(c, sc.caption, 18, 54, wide ? CW - 280 : CW - 36, 20)
+    const wide = CW > 700; c.fillStyle = '#fff'; c.font = `700 ${wide ? 20 : 16}px "Public Sans",sans-serif`; c.fillText(SPEC.title || '', 18, 30)
+    c.font = `${wide ? 16 : 14}px "Public Sans","Hind Siliguri",sans-serif`; c.fillStyle = '#E2E8F0'; wrap(c, sc.caption, 18, 54, wide ? CW - 280 : CW - 36, 20)
     // legend
-    const used = [...new Set(this.PARTS.map((p) => p.kind))]; let lx = 18; const ly = CH - 14; c.font = '12px "Hind Siliguri",sans-serif'
-    used.forEach((k) => { c.fillStyle = KC[k]; c.fillRect(lx, ly - 8, 10, 6); c.fillStyle = '#dfe9e8'; c.fillText(KL[k], lx + 15, ly - 2); lx += c.measureText(KL[k]).width + 34 })
+    const used = [...new Set(this.PARTS.map((p) => p.kind))]; let lx = 18; const ly = CH - 14; c.font = '12px "Public Sans","Hind Siliguri",sans-serif'
+    used.forEach((k) => { c.fillStyle = KC[k]; c.fillRect(lx, ly - 8, 10, 6); c.fillStyle = '#E2E8F0'; c.fillText(KL[k], lx + 15, ly - 2); lx += c.measureText(KL[k]).width + 34 })
     // totals panel
     const sold = Object.entries(st.kinds).filter(([k]) => k !== 'supply').reduce((a, [, v]) => a + v, 0)
     const px = wide ? CW - 220 : 18, py = wide ? 80 : CH - 96, pw = wide ? 200 : CW - 36, nd = Object.keys(st.div).length
-    c.fillStyle = '#0b2023d9'; c.fillRect(px, py, pw, wide ? 64 + Math.min(6, nd) * 28 : 62)
-    c.fillStyle = '#9fb9b8'; c.font = '12px "Hind Siliguri",sans-serif'; c.fillText(SPEC.metric || 'Batteries delivered', px + 12, py + 20)
-    c.fillStyle = '#fff'; c.font = '700 26px Sora,sans-serif'; c.fillText(Math.round(sold).toLocaleString('en-IN'), px + 12, py + 50)
+    c.fillStyle = '#060B16d9'; c.fillRect(px, py, pw, wide ? 64 + Math.min(6, nd) * 28 : 62)
+    c.fillStyle = '#8897A7'; c.font = '12px "Public Sans","Hind Siliguri",sans-serif'; c.fillText(SPEC.metric || 'Batteries delivered', px + 12, py + 20)
+    c.fillStyle = '#fff'; c.font = '700 26px "Public Sans",sans-serif'; c.fillText(Math.round(sold).toLocaleString('en-IN'), px + 12, py + 50)
     if (wide) {
       const ds = Object.entries(st.div).sort((a, b) => b[1] - a[1]).slice(0, 6); const mx = Math.max(1, ...ds.map((d) => d[1]))
       ds.forEach(([d, v], i) => {
-        const y = py + 76 + i * 28; c.fillStyle = '#dfe9e8'; c.font = '12px "Hind Siliguri",sans-serif'; c.fillText(d, px + 12, y)
+        const y = py + 76 + i * 28; c.fillStyle = '#E2E8F0'; c.font = '12px "Public Sans","Hind Siliguri",sans-serif'; c.fillText(d, px + 12, y)
         c.textAlign = 'right'; c.fillText(Math.round(v).toLocaleString('en-IN'), px + pw - 12, y); c.textAlign = 'left'
-        c.fillStyle = '#ffffff1a'; c.fillRect(px + 12, y + 5, pw - 24, 5); c.fillStyle = '#ff6a55'; c.fillRect(px + 12, y + 5, ((pw - 24) * v) / mx, 5)
+        c.fillStyle = '#ffffff1a'; c.fillRect(px + 12, y + 5, pw - 24, 5); c.fillStyle = '#FF7729'; c.fillRect(px + 12, y + 5, ((pw - 24) * v) / mx, 5)
       })
     }
     if (LOGO.complete && LOGO.naturalWidth) { const lw = wide ? 120 : 96; c.globalAlpha = 0.9; c.drawImage(LOGO, wide ? CW - lw - 16 : CW - lw - 30, wide ? CH - 30 : CH - 80, lw, (lw * 64) / 426); c.globalAlpha = 1 }

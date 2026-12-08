@@ -4,7 +4,8 @@ export const PLACES = {Dhaka:[90.41,23.81,'Dhaka'],Gazipur:[90.42,24.0,'Dhaka'],
  Chattogram:[91.8,22.36,'Chattogram'],Cumilla:[91.18,23.46,'Chattogram'],"Cox's Bazar":[92.0,21.6,'Chattogram'],Feni:[91.4,23.02,'Chattogram'],Noakhali:[91.1,22.87,'Chattogram'],Brahmanbaria:[91.11,23.96,'Chattogram'],
  Sylhet:[91.87,24.9,'Sylhet'],Moulvibazar:[91.77,24.48,'Sylhet'],Rajshahi:[88.6,24.37,'Rajshahi'],Bogura:[89.37,24.85,'Rajshahi'],Pabna:[89.24,24.0,'Rajshahi'],Sirajganj:[89.7,24.45,'Rajshahi'],Natore:[89.0,24.41,'Rajshahi'],
  Khulna:[89.54,22.85,'Khulna'],Jashore:[89.21,23.17,'Khulna'],Kushtia:[89.12,23.9,'Khulna'],Satkhira:[89.07,22.72,'Khulna'],Barishal:[90.35,22.7,'Barishal'],Patuakhali:[90.33,22.36,'Barishal'],Rangpur:[89.25,25.74,'Rangpur'],Dinajpur:[88.64,25.63,'Rangpur']};
-export const KC = { sale: '#ff6a55', swap: '#4cc3cc', supply: '#f5b82e', service: '#b39cff' }
+// Flow colours from the Figma Style page: primary, success, alert, information (lightened for the dark map).
+export const KC = { sale: '#FF7729', swap: '#00CA5A', supply: '#FFAB00', service: '#8C9DF6' }
 export const KL = { sale: 'Battery sales', swap: 'Swaps', supply: 'Stock to hubs', service: 'Service and returns' }
 export const PRESETS = ['Show how BloomGo sells batteries across Bangladesh: from the factory to regional hubs, then to garages and drivers.', 'Show a day of battery swaps in Dhaka division garages.', 'Show where battery service and warranty returns come from this month.', 'Compare Chattogram and Khulna growth over the last quarter.']
 
