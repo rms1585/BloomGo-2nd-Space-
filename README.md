@@ -37,4 +37,4 @@ The app never contains an API key. It picks the first AI source available:
 - `src/views/Chat.jsx`, `src/views/Artifacts.jsx`, `src/views/artifacts/*`, `src/views/Visualization.jsx`: the three screens.
 - `src/viz/engine.js`, `src/viz/data.js`: canvas map animation, places and demo stories.
 - `src/lib/ai.js`: AI provider layer. `src/lib/store.jsx`: local data store. `src/lib/markdown.js`, `src/lib/sheet.js`: helpers.
-- Brand: logo orange `#EC4E3A`, teal `#0e6e78`, yellow `#f5b82e`; Sora and Hind Siliguri fonts.
+- Styles: colour and type tokens come from the BloomGo Figma file (page "Style"), defined as CSS variables at the top of `src/styles.css`. Primary `#FF7729`, slate greys, functional colours; Public Sans (Hind Siliguri as the Bangla fallback).

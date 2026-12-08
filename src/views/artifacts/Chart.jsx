@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const PAL = ['#EC4E3A', '#0e6e78', '#f5b82e', '#6b6a66']
+export const PAL = ['#FF7729', '#4C66F0', '#00CA5A', '#FFAB00'] // primary, information, success, alert (Figma Style page)
 
 // Simple responsive SVG bar/line chart.
 export default function Chart({ c }) {
