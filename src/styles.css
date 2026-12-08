@@ -341,7 +341,7 @@ body{background:radial-gradient(900px 520px at 88% -12%,#FF77291f,transparent 65
 .chip,.pill,.ghost,.pre button,.feed li{background:#0D1430b3;border-color:var(--line);transition:border-color .2s,box-shadow .2s}
 .card,.kpi,.chart{transition:border-color .2s,box-shadow .2s,transform .2s}
 .card:hover,.chip:hover,.pill:hover,.ghost:hover,.pre button:hover{border-color:#FF772980;box-shadow:var(--glow-soft)}
-.box:focus-within,.vleft textarea:focus{border-color:#FF7729aa;box-shadow:0 0 0 3px #FF772926,0 0 28px -6px #FF772980;outline:none}
+.box:focus-within,.vleft textarea:focus{border-color:#FF772940;box-shadow:0 0 24px -10px #FF772940;outline:none}
 .vleft textarea{background:var(--input)}
 .ltabs button.on::after{box-shadow:0 0 10px #FF7729}
 .dots span{box-shadow:0 0 8px #FF7729}
