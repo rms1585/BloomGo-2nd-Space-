@@ -127,7 +127,7 @@ export default function Visualization({ active, onMenu }) {
     <section className={'view view-viz' + (active ? ' on' : '') + (wide ? ' wide' : '')}>
       <div className="vleft">
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}><MenuButton onClick={onMenu} /><h2>Visualization</h2></div>
-        <div className="tag" style={{ fontSize: 14 }}>Describe what you want to see. BloomGo AI builds a live 3D hub scene, or an animated map when you ask about places.</div>
+        <div className="tag" style={{ fontSize: 14 }}>Describe what you want to see. Selise AI builds a live 3D hub scene, or an animated map when you ask about places.</div>
         <div className="vmid">
           {mode === 'map' ? <>
             <div className="sub" style={{ paddingLeft: 0 }}>Scenes</div>
