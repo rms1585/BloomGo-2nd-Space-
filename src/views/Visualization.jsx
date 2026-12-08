@@ -47,6 +47,7 @@ export default function Visualization({ active, onMenu }) {
   const [recording, setRecording] = useState(false)
   const [panelOpen, setPanelOpen] = useState(false)
   const [wide, setWide] = useState(false)
+  const [feedOpen, setFeedOpen] = useState(false)
   const [note, setNote] = useState('Figures are sample data until the BloomGo app is connected.')
 
   // map engine
@@ -133,12 +134,7 @@ export default function Visualization({ active, onMenu }) {
             <ol className="steps">
               {(spec?.scenes || []).map((sc, i) => <li key={i} className={i === scene ? 'on' : ''} onClick={() => mapRef.current.seek(mapRef.current.SPEC.scenes[i].start + 0.01)}>{sc.caption}</li>)}
             </ol>
-          </> : <>
-            <div className="sub" style={{ paddingLeft: 0 }}>Live activity</div>
-            <ol className="feed">
-              {feed.map((e) => <li key={e.id} className={'k-' + e.kind}><span className="ft">{e.t}</span>{e.text}</li>)}
-            </ol>
-          </>}
+          </> : null}
           <p className="tag" style={{ marginTop: 14 }}>{note}</p>
         </div>
         <div className="vbottom">
@@ -166,6 +162,12 @@ export default function Visualization({ active, onMenu }) {
             </div>
             <div className="hbottom"><HubTracking s={stats} /></div>
           </>}
+          <aside className={'feeddrawer' + (feedOpen ? ' open' : '')} aria-label="Live activity" aria-hidden={!feedOpen}>
+            <div className="fdh"><b>Live activity</b><span className="tag">{feed.length} {feed.length === 1 ? 'event' : 'events'}</span><button aria-label="Close live activity" onClick={() => setFeedOpen(false)}>×</button></div>
+            <ol className="feed">
+              {feed.map((e) => <li key={e.id} className={'k-' + e.kind}><span className="ft">{e.t}</span>{e.text}</li>)}
+            </ol>
+          </aside>
         </div>
         <div className={'busy' + (busy ? ' on' : '')}><div><Dots /> Building your scene…</div></div>
         <div className="ctrl">
@@ -181,6 +183,7 @@ export default function Visualization({ active, onMenu }) {
           </> : <>
             <div className="seg sm">{[1, 2, 4].map((v) => <button key={v} className={speed === v ? 'on' : ''} onClick={() => setSpd(v)}>{v}×</button>)}</div>
             <span className="live"><i />Live {stats?.clock || ''}</span>
+            <button className={'feedbtn' + (feedOpen ? ' on' : '')} aria-expanded={feedOpen} onClick={() => setFeedOpen((o) => !o)}>Live activity</button>
             <span style={{ flex: 1 }} />
           </>}
           <button className="hide-narrow" onClick={() => setWide((w) => !w)}>{wide ? 'Show prompt' : 'Full width'}</button>

@@ -435,3 +435,14 @@ h1{text-shadow:0 0 40px #FF772940}
  .studio .vleft{border-right:0;overflow:visible}
  .stools{padding:8px 12px}
 }
+
+/* ---------- live activity drawer ---------- */
+.feedbtn{font-size:14px}.ctrl .feedbtn.on{background:#FF772933;box-shadow:inset 0 0 0 1px #FF772966}
+.feeddrawer{position:absolute;top:0;right:0;bottom:0;width:340px;max-width:100%;z-index:4;display:flex;flex-direction:column;padding:14px;gap:10px;
+ background:#0D1430e6;border-left:1px solid #243058;box-shadow:-20px 0 40px #0008;backdrop-filter:blur(14px);transform:translateX(105%);transition:transform .25s ease;visibility:hidden}
+.feeddrawer.open{transform:none;visibility:visible}
+.fdh{display:flex;align-items:center;gap:8px}.fdh b{font-size:16px;color:var(--title);font-weight:600}.fdh .tag{flex:1;font-size:12px}
+.fdh button{width:32px;height:32px;border-radius:8px;font-size:22px;line-height:1;color:var(--mute)}.fdh button:hover{background:var(--hover);color:var(--title)}
+.feeddrawer .feed{flex:1;min-height:0;overflow-y:auto;margin:0}
+.ctrl button,.ctrl .live{white-space:nowrap}
+.hub3d>.feeddrawer{z-index:5}
