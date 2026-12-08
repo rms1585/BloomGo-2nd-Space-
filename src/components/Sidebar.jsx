@@ -13,7 +13,7 @@ export default function Sidebar({ route, open, aiState, onNewChat, onNav, curren
       <div className="sub">Recent chats</div>
       <div className="recent">
         {chats.length ? chats.map((c) => (
-          <button key={c.id} className={currentChatId === c.id ? 'on' : ''} onClick={() => onOpenChat(c.id)}>{c.title}</button>
+          <button key={c.id} className={route === 'chat' && currentChatId === c.id ? 'on' : ''} onClick={() => onOpenChat(c.id)}>{c.title}</button>
         )) : <div className="tag" style={{ padding: '4px 12px' }}>No chats yet</div>}
       </div>
       <div className="who">
