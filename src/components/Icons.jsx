@@ -17,6 +17,7 @@ const Base = ({ children, w = 2 }) => <svg viewBox="0 0 24 24" fill="none" strok
 export const PlusCircle = () => <Base><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></Base>
 export const Grid = () => <Base><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></Base>
 export const MapIcon = () => <Base><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" /><path d="M9 3v15M15 6v15" /></Base>
+export const SidePanel = () => <Base w={1.8}><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></Base>
 export const Search = () => <Base w={1.8}><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></Base>
 export const Filter = () => <Base w={1.8}><path d="M4 6h16M7 12h10M10 18h4" /></Base>
 export const List = () => <Base w={1.8}><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1" /><circle cx="4.5" cy="12" r="1" /><circle cx="4.5" cy="18" r="1" /></Base>
