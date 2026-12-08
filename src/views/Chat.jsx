@@ -77,7 +77,7 @@ export default function Chat({ active, chatId, setChatId, onMenu }) {
       <div className="scrollv" ref={scrollRef}>
         {!has && (
           <div className="hello">
-            <h1><GoMark size={44} />{greeting()}</h1>
+            <h1>{greeting()}</h1>
             <p className="tag" style={{ fontSize: 16 }}>Ask about batteries, garages, drivers, sales or service.</p>
           </div>
         )}
