@@ -1,3 +1,4 @@
+import AlarmFlow from './AlarmFlow.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ago, FLEET, hourly, SAMPLE_ALARMS, SEVERITIES, SWAP_STAGES, weekly } from '../../viz/iot/data.js'
 import { batColor, FleetMap, Head, Seg, StateSwitch, VehiclePanel } from './common.jsx'
@@ -258,47 +259,7 @@ function Drill({ open, sel }) {
   </>
 }
 
-// 11. Isometric alarm flow
-const FLOW = [
-  ['Device', 'Rickshaw #110 reports battery 15%', ''],
-  ['Ingest', 'Telemetry received and stored', ''],
-  ['Rule engine', 'Battery under 20% for 10 min', ''],
-  ['Dedup', '1 alarm per shift', 'planned'],
-  ['Alarm', 'Critical: Low battery raised', ''],
-  ['Tenant Admin', 'Escalates after 30 min unacknowledged', ''],
-  ['Field tech', 'Notified to swap the pack (channel planned)', 'planned'],
-]
-function Flow() {
-  const [step, setStep] = useState(-1)
-  const [all, setAll] = useState(false)
-  const [timer, setTimer] = useState(30 * 60)
-  const t = useRef(null)
-  const play = () => { setAll(false); setStep(0); setTimer(30 * 60) }
-  useEffect(() => {
-    if (all || step < 0 || step >= FLOW.length - 1) return
-    t.current = setTimeout(() => setStep((s) => s + 1), step === 4 ? 2600 : 1100)
-    return () => clearTimeout(t.current)
-  }, [step, all])
-  useEffect(() => { if (step !== 5 || all) return; const id = setInterval(() => setTimer((x) => Math.max(0, x - 37)), 50); return () => clearInterval(id) }, [step, all])
-  const reached = (i) => all || i <= step
-  return <>
-    <Head id={11}><button className="btn sm" onClick={play}>{step < 0 ? '▶ Play' : '↺ Replay'}</button><button className="pill" onClick={() => { setAll(true); setStep(FLOW.length - 1) }}>Show all</button></Head>
-    <div className="ibanner warn">Simulated scenario: Rickshaw #110 has sent no data since 23 Nov. Dedup per shift and the field-tech notification channel are unconfirmed, so they are labelled as planned.</div>
-    <div className="iflow">
-      {FLOW.map(([name, desc, tag], i) => (
-        <div key={name} className={'iblk' + (reached(i) ? ' on' : '') + (i === step && !all ? ' now' : '')} style={{ '--i': i }}>
-          <div className="icube"><i className="top" /><i className="l" /><i className="r" /><span>{i + 1}</span></div>
-          <b>{name}{tag && <em className="iplan">{tag}</em>}</b>
-          <span>{desc}</span>
-          {name === 'Tenant Admin' && reached(i) && !all && <span className="itimer">Escalation in {String(Math.floor(timer / 60)).padStart(2, '0')}:{String(timer % 60).padStart(2, '0')}</span>}
-          {i < FLOW.length - 1 && <span className={'iarrow' + (reached(i + 1) ? ' on' : '')} />}
-        </div>))}
-    </div>
-    {step < 0 && !all && <div className="isub center">Press Play to send the alarm through each stage, or Show all to see every stage.</div>}
-  </>
-}
-
-const VIEWS = { 1: Online, 2: Geofence, 3: Batteries, 4: Gauges, 5: Alarms, 6: Trends, 7: Idle, 8: EndOfLife, 9: Health, 10: Drill, 11: Flow }
+const VIEWS = { 1: Online, 2: Geofence, 3: Batteries, 4: Gauges, 5: Alarms, 6: Trends, 7: Idle, 8: EndOfLife, 9: Health, 10: Drill, 11: AlarmFlow }
 
 export default function IotView({ id }) {
   const [veh, setVeh] = useState(null)
