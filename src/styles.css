@@ -610,13 +610,12 @@ h1{text-shadow:0 0 40px #FF772940}
 .af-lbl .n{fill:#25304A;stroke:#5A6A8C}.af-lbl .nt{font:700 11px var(--font);fill:#CBD5E1}.af-lbl .t{font:600 14px var(--font);fill:#E2E8F0}
 .af-lbl.on rect:nth-of-type(2){stroke:#E8EDF6}.af-lbl.on .n{fill:#FF7729;stroke:#070B18}.af-lbl.on .nt{fill:#fff}
 .af-lbl.now rect:nth-of-type(2){fill:#FF7729;stroke:#FFD9C2}.af-lbl.now .n{fill:#070B18}.af-lbl.now .t{fill:#fff}
-.af-call{animation:afin .45s ease-out both}
+.af-call .af-in{animation:afin .9s ease-out both}
 .af-call rect,.af-call path{fill:#E8EDF6;stroke:#070B18;stroke-width:1.5}.af-call text{font:600 13px var(--font);fill:#0B1022}
 .af-call.red rect,.af-call.red path{fill:#FFE1DE}.af-call.red text{fill:#B42318}
 .af-call.orange rect,.af-call.orange path{fill:#FFE6D6}.af-call.orange text{fill:#A3430F}
 .af-call.plan rect,.af-call.plan path{fill:#1A2148;stroke:#7C8CFF;stroke-dasharray:4 3}.af-call.plan text{fill:#C7CFFF}
-@keyframes afin{from{opacity:0;transform:translateY(6px)}}
-.af-call{transform-box:fill-box}
+@keyframes afin{from{opacity:0;filter:blur(6px)}60%{opacity:.85;filter:blur(1px)}to{opacity:1;filter:none}}
 .af-flow{animation:afdash 1s linear infinite}@keyframes afdash{to{stroke-dashoffset:-25}}
 .af-wave{transform-box:fill-box;transform-origin:center;animation:afwave 1.6s ease-out infinite}@keyframes afwave{from{transform:scale(.4);opacity:.9}to{transform:scale(2.2);opacity:0}}
 .af-spin{animation:afspin 4s linear infinite}@keyframes afspin{to{transform:rotate(360deg)}}
@@ -646,4 +645,4 @@ h1{text-shadow:0 0 40px #FF772940}
 .af-note{font-size:11.5px;line-height:16px;color:var(--tertiary)}
 @container (max-width:900px){.af{grid-template-columns:minmax(0,1fr)}.af-nav{margin-top:4px}.af-scene{min-height:240px}}
 @container (max-width:620px){.af-steps em{display:none}.af-legend .af-keys{display:none}.af-kpi{min-width:0;flex:1 1 40%}}
-@media (prefers-reduced-motion:reduce){.af-flow,.af-wave,.af-spin,.af-blink,.af-led,.af-obj.now .af-pop,.af-call{animation:none}}
+@media (prefers-reduced-motion:reduce){.af-flow,.af-wave,.af-spin,.af-blink,.af-led,.af-obj.now .af-pop,.af-call .af-in{animation:none}}

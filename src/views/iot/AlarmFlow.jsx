@@ -158,11 +158,11 @@ function Label({ s, i, on, now }) {
 function Callout({ s, txt, tone }) {
   const [x, y] = s.at
   const w = txt.length * 7.4 + 24
-  return <g transform={`translate(${x} ${y - 132})`} className={'af-call ' + tone}>
+  return <g transform={`translate(${x} ${y - 132})`} className={'af-call ' + tone}><g className="af-in">
     <rect x={-w / 2} y="-14" width={w} height="26" rx="7" />
     <path d="M-6 12 L0 19 L6 12" />
     <text y="3" textAnchor="middle">{txt}</text>
-  </g>
+  </g></g>
 }
 
 const trim = (a, b, k) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return [[a[0] + dx / l * k, a[1] + dy / l * k], [b[0] - dx / l * k, b[1] - dy / l * k]] }
@@ -255,7 +255,7 @@ export default function AlarmFlow() {
               </g>
             })}
             {STEPS.map((S, i) => <Label key={S.name} s={S} i={i} on={i <= step} now={i === step} />)}
-            {STEPS.map((S, i) => i <= step && <Callout key={S.name} s={S} tone={S.call[1]} txt={S.call[0] === 'timer' ? `escalates in ${clock}` : S.call[0]} />)}
+            {STEPS.map((S, i) => (i < step || (i === step && prog >= 1)) && <Callout key={S.name} s={S} tone={S.call[1]} txt={S.call[0] === 'timer' ? `escalates in ${clock}` : S.call[0]} />)}
             {pk && <g transform={`translate(${pk[0]} ${pk[1]})`} className="af-pk">
               <rect x="-11" y="-8" width="22" height="16" rx="2.5" fill={step >= 5 ? '#F04438' : '#FFF4EC'} stroke={EDGE} strokeWidth="1.6" />
               <path d="M-11 -8 L0 1 L11 -8" fill="none" stroke={EDGE} strokeWidth="1.6" />
