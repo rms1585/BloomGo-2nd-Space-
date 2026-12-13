@@ -284,17 +284,22 @@ function Flow() {
   return <>
     <Head id={11}><button className="btn sm" onClick={play}>{step < 0 ? '▶ Play' : '↺ Replay'}</button><button className="pill" onClick={() => { setAll(true); setStep(FLOW.length - 1) }}>Show all</button></Head>
     <div className="ibanner warn">Simulated scenario: Rickshaw #110 has sent no data since 23 Nov. Dedup per shift and the field-tech notification channel are unconfirmed, so they are labelled as planned.</div>
-    <div className="iflow">
-      {FLOW.map(([name, desc, tag], i) => (
-        <div key={name} className={'iblk' + (reached(i) ? ' on' : '') + (i === step && !all ? ' now' : '')} style={{ '--i': i }}>
-          <div className="icube"><i className="top" /><i className="l" /><i className="r" /><span>{i + 1}</span></div>
-          <b>{name}{tag && <em className="iplan">{tag}</em>}</b>
-          <span>{desc}</span>
-          {name === 'Tenant Admin' && reached(i) && !all && <span className="itimer">Escalation in {String(Math.floor(timer / 60)).padStart(2, '0')}:{String(timer % 60).padStart(2, '0')}</span>}
-          {i < FLOW.length - 1 && <span className={'iarrow' + (reached(i + 1) ? ' on' : '')} />}
-        </div>))}
+    <div className="iflowwrap">
+      <div className="iflow">
+        {FLOW.map(([name, desc, tag], i) => (
+          <div key={name} className={'iblk' + (reached(i) ? ' on' : '') + (i === step && !all ? ' now' : '')}>
+            <div className="icube"><i className="top" /><i className="l" /><i className="r" /><span>{i + 1}</span></div>
+            {i < FLOW.length - 1 && <span className={'iarrow' + (reached(i + 1) ? ' on' : '')} />}
+            <div className="icard2">
+              <b>{name}</b>
+              <span>{desc}</span>
+              {tag && <em className="iplan">{tag}</em>}
+              {name === 'Tenant Admin' && reached(i) && !all && <span className="itimer">Escalation in {String(Math.floor(timer / 60)).padStart(2, '0')}:{String(timer % 60).padStart(2, '0')}</span>}
+            </div>
+          </div>))}
+      </div>
+      <div className="isub center">{step < 0 && !all ? 'Press Play to send the alarm through each stage, or Show all to light every stage.' : all || step >= FLOW.length - 1 ? 'The alarm reached the field tech in 7 stages.' : `Stage ${step + 1} of ${FLOW.length}: ${FLOW[step][0]}`}</div>
     </div>
-    {step < 0 && !all && <div className="isub center">Press Play to send the alarm through each stage, or Show all to see every stage.</div>}
   </>
 }
 
